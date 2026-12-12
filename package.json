@@ -14,7 +14,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "@tiptap/extension-highlight": "^3.35.2",
     "@tiptap/extension-image": "^3.35.2",
@@ -81,6 +81,13 @@
         "description": "Word 문서",
         "role": "Editor"
       }
-    ]
+    ],
+    "portable": {
+      "artifactName": "WordEditor-${version}-portable.exe"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KBYOO0815/word-editor.git"
   }
 }

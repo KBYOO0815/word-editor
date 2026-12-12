@@ -6,6 +6,9 @@ on:
     tags: ['v*']
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -22,5 +25,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: WordEditor-windows
-          path: |
-            release/*.exe
+          path: release/*.exe
+      - name: 릴리스에 설치 파일 올리기 (태그 푸시 시)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.exe
+          prerelease: true
+          body: |
+            시험 버전입니다. 코드 서명이 없어 Windows SmartScreen 경고가 뜰 수 있습니다 ("추가 정보" → "실행").
+            - `WordEditor-*-x64.exe` (설치 파일)과 포터블 exe 중 하나를 받으세요.
