@@ -1,0 +1,86 @@
+{
+  "name": "word-editor",
+  "version": "0.1.0",
+  "description": "Windows용 Word(.docx) 문서 편집기",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"npm:dev:electron\"",
+    "dev:electron": "npm run build:electron && wait-on tcp:5173 && cross-env-shell VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "build:electron": "esbuild electron/main.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist-electron/main.cjs && esbuild electron/preload.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist-electron/preload.cjs",
+    "build": "tsc -p . && vite build && npm run build:electron",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win nsis portable",
+    "dist:zip": "npm run build && electron-builder --win zip"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@tiptap/extension-highlight": "^3.35.2",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extension-subscript": "^3.35.2",
+    "@tiptap/extension-superscript": "^3.35.2",
+    "@tiptap/extension-table": "^3.35.2",
+    "@tiptap/extension-text-align": "^3.35.2",
+    "@tiptap/extension-text-style": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "docx": "^9.16.2",
+    "jszip": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "wait-on": "^9.5.1"
+  },
+  "productName": "문서 편집기",
+  "build": {
+    "appId": "com.wordeditor.app",
+    "productName": "문서 편집기",
+    "executableName": "WordEditor",
+    "artifactName": "WordEditor-${version}-${arch}.${ext}",
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "shortcutName": "문서 편집기",
+      "createDesktopShortcut": true
+    },
+    "fileAssociations": [
+      {
+        "ext": "docx",
+        "name": "Word 문서",
+        "description": "Word 문서",
+        "role": "Editor"
+      }
+    ]
+  }
+}
